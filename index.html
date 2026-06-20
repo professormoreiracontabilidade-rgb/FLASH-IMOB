@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ativo Imobilizado - Flashcards Professor Moreira</title>
+<style>
+:root{
+  --azul:#071d41;
+  --azul2:#0d3b78;
+  --amarelo:#f6b800;
+  --rosa:#ffe6ee;
+  --azulclaro:#e7f1ff;
+  --texto:#101828;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#eef3fb;
+  color:var(--texto);
+}
+.app{
+  max-width:520px;
+  margin:0 auto;
+  min-height:100vh;
+  background:#fff;
+  box-shadow:0 0 28px rgba(0,0,0,.12);
+  padding-bottom:115px;
+}
+header{
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:linear-gradient(135deg,var(--azul),var(--azul2));
+  color:white;
+  padding:15px 16px;
+  border-bottom:4px solid var(--amarelo);
+  text-align:center;
+}
+header .curso{
+  font-size:15px;
+  font-weight:800;
+}
+header .titulo{
+  margin-top:6px;
+  font-size:20px;
+  font-weight:900;
+}
+.pill{
+  display:inline-block;
+  margin-top:8px;
+  background:var(--amarelo);
+  color:#061932;
+  padding:5px 12px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:900;
+}
+.area{
+  padding:18px 16px;
+}
+.contador{
+  text-align:center;
+  font-size:15px;
+  font-weight:900;
+  color:#0d3b78;
+  margin:10px 0 14px;
+}
+.flash{
+  min-height:360px;
+  border-radius:24px;
+  padding:28px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-size:24px;
+  font-weight:900;
+  line-height:1.32;
+  background:var(--rosa);
+  border:3px solid #ffc9dc;
+  box-shadow:0 12px 22px rgba(16,24,40,.14), inset 0 0 0 7px rgba(255,255,255,.45);
+  cursor:pointer;
+}
+.flash.verso{
+  background:var(--azulclaro);
+  border-color:#bdd7ff;
+  font-size:21px;
+}
+.dica{
+  text-align:center;
+  margin:14px 0;
+  color:#667085;
+  font-size:14px;
+}
+.botoes{
+  position:fixed;
+  left:50%;
+  bottom:0;
+  transform:translateX(-50%);
+  max-width:520px;
+  width:100%;
+  background:#fff;
+  border-top:1px solid #d8e0ef;
+  padding:10px;
+  display:flex;
+  gap:8px;
+  z-index:20;
+}
+button{
+  flex:1;
+  border:0;
+  border-radius:14px;
+  padding:14px 8px;
+  font-size:15px;
+  font-weight:900;
+  cursor:pointer;
+}
+.btn1{background:#e9eff9;color:#0b2857}
+.btn2{background:#0d3b78;color:#fff}
+.btn3{background:#f6b800;color:#061932}
+.progresso{
+  height:8px;
+  background:#e8eef8;
+  border-radius:999px;
+  overflow:hidden;
+  margin-top:12px;
+}
+.barra{
+  height:100%;
+  background:var(--amarelo);
+  width:0%;
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="curso">Curso de Contabilidade Professor Moreira</div>
+  <div class="titulo">Ativo Imobilizado</div>
+  <span class="pill">Somente Flashcards • Mobile</span>
+  <div class="progresso"><div class="barra" id="barra"></div></div>
+</header>
+
+<div class="area">
+  <div class="contador" id="contador"></div>
+  <div id="card" class="flash" onclick="virar()"></div>
+  <div class="dica">Toque no cartão para virar</div>
+</div>
+
+<div class="botoes">
+  <button class="btn1" onclick="anterior()">← Voltar</button>
+  <button class="btn3" onclick="reiniciar()">Reiniciar</button>
+  <button class="btn2" onclick="proximo()">Avançar →</button>
+</div>
+</div>
+
+<script>
+const flashcards = [
+["O que é Ativo Imobilizado?","São bens corpóreos destinados à manutenção das atividades da empresa."],
+["Qual é a base legal societária do Ativo Imobilizado?","Art. 179, IV, da Lei nº 6.404/76."],
+["O imobilizado é composto por bens corpóreos ou incorpóreos?","Bens corpóreos."],
+["Qual a diferença central entre imobilizado e intangível?","Imobilizado é corpóreo; intangível é incorpóreo."],
+["Para ser imobilizado, o bem precisa ser usado por quanto tempo?","A expectativa é de uso por mais de 12 meses."],
+["Bens usados na produção podem ser imobilizado?","Sim. Bens usados na produção podem ser classificados como ativo imobilizado."],
+["Bens usados na comercialização podem ser imobilizado?","Sim. Se forem corpóreos e usados nas atividades da entidade."],
+["Bens usados para locação podem ser imobilizado?","Sim, quando mantidos para locação e enquadrados na norma."],
+["Bens usados para fins administrativos podem ser imobilizado?","Sim. Exemplo: veículos usados por diretores."],
+["Moto usada em entregas é imobilizado?","Sim. É usada na atividade operacional da empresa."],
+["Moto usada por diretores é imobilizado?","Sim. É usada para finalidade administrativa."],
+["Computadores usados na atividade fim são imobilizado?","Sim. São bens corpóreos usados na atividade da empresa."],
+["Veículo mantido para venda é imobilizado?","Não. A finalidade é venda, não uso na atividade."],
+["Imóvel destinado a aluguel a terceiros é sempre imobilizado?","Não necessariamente. Em regra, pode ser propriedade para investimento."],
+["Aluguel antecipado de sala comercial é imobilizado?","Não. É despesa antecipada/ativo, mas não bem corpóreo de uso."],
+["O que é imobilizado em andamento?","Bens, obras ou materiais destinados à formação do imobilizado, ainda não disponíveis para uso."],
+["Materiais comprados para construção de imobilizado podem ficar em qual conta?","Almoxarifado de materiais para construção de imobilizado."],
+["Terrenos são exemplos de imobilizado?","Sim, quando utilizados nas atividades da entidade."],
+["Edifícios são exemplos de imobilizado?","Sim, quando destinados ao uso nas atividades da entidade."],
+["Máquinas são exemplos de imobilizado?","Sim."],
+["Veículos são exemplos de imobilizado?","Sim, quando usados pela empresa."],
+["Móveis e utensílios são exemplos de imobilizado?","Sim."],
+["Equipamentos de escritório são exemplos de imobilizado?","Sim."],
+["O custo do imobilizado começa por qual valor?","Preço de aquisição."],
+["Impostos de importação entram no custo?","Sim."],
+["Impostos não recuperáveis entram no custo?","Sim."],
+["Impostos recuperáveis entram no custo?","Não. Eles são registrados como tributos a recuperar."],
+["Descontos comerciais aumentam ou diminuem o custo?","Diminuem o custo do ativo."],
+["Abatimentos aumentam ou diminuem o custo?","Diminuem o custo do ativo."],
+["Custos diretamente atribuíveis entram no custo?","Sim, quando colocam o ativo no local e condição de funcionamento pretendidos."],
+["Preparação do local entra no custo do imobilizado?","Sim."],
+["Frete para recebimento e instalação entra no custo?","Sim."],
+["Manuseio para recebimento e instalação entra no custo?","Sim."],
+["Instalação e montagem entram no custo?","Sim."],
+["Testes de funcionamento entram no custo?","Sim, quando verificam se o ativo está funcionando corretamente."],
+["Honorários profissionais entram no custo?","Sim, quando diretamente atribuíveis."],
+["Estimativa inicial de desmontagem entra no custo?","Sim, normalmente pelo valor presente da obrigação."],
+["Treinamento entra no custo do imobilizado?","Não. Pegadinha clássica da FGV."],
+["Propaganda entra no custo do imobilizado?","Não."],
+["Atividades promocionais entram no custo do imobilizado?","Não."],
+["Abertura de nova instalação entra no custo?","Não."],
+["Introdução de novo produto ou serviço entra no custo?","Não."],
+["Transferência de atividades para novo local entra no custo?","Não."],
+["Custos administrativos entram no custo?","Não, em regra."],
+["Custos indiretos entram no custo do imobilizado?","Não, em regra."],
+["Manutenção periódica deve ser ativada?","Não. É reconhecida como despesa quando incorrida."],
+["Reparo e manutenção normalmente são o quê?","Despesa do período."],
+["Substituição relevante de peça pode ser ativada?","Sim, se cumprir os critérios de reconhecimento."],
+["O que acontece com a peça substituída?","O valor contábil da peça substituída deve ser baixado."],
+["Grades instaladas por segurança podem ser ativo?","Sim, se forem necessárias para a entidade obter benefícios econômicos futuros."],
+["Ativo adquirido por exigência ambiental pode ser imobilizado?","Sim, se necessário para continuar operando e gerar benefícios econômicos."],
+["Software comprado junto com máquina pode compor o imobilizado?","Sim, se a máquina não funcionar sem o software."],
+["Máquina R$50.000 + software indispensável R$20.000 + frete R$2.000: valor do imobilizado?","R$72.000."],
+["Plataforma: preparação 10 + frete 3 + instalação 40 + testes 1 + desmontagem VP 4. Custo?","R$58 milhões."],
+["No cálculo do custo, usa-se a estimativa de desmontagem pelo valor nominal ou presente?","Pelo valor presente, quando informado."],
+["Evento teste gera receita: qual cuidado em prova?","Observar o tratamento cobrado pela banca e a norma aplicável no enunciado."],
+["Finalidade do bem é essencial para classificar?","Sim. A FGV cobra muito a finalidade: uso, venda, aluguel ou investimento."],
+["Qual é a grande pegadinha da FGV em imobilizado?","Confundir custos necessários para funcionamento com despesas como treinamento, propaganda e transferência."],
+["O que significa colocar o ativo em condição de uso?","Deixar o ativo pronto para funcionar da forma pretendida pela administração."],
+["Ativo imobilizado sofre depreciação?","Em regra, sim, exceto bens que não se depreciam, como terrenos."],
+["Terreno normalmente é depreciado?","Não, em regra."],
+["Imobilizado pode sofrer perda por recuperabilidade?","Sim. Deve observar redução ao valor recuperável quando aplicável."],
+["CPC 27 trata de qual assunto?","Ativo Imobilizado."],
+["NBC TG 27 corresponde a qual tema?","Ativo Imobilizado."],
+["Para reconhecer imobilizado, o custo precisa ser mensurado com segurança?","Sim."],
+["O ativo deve gerar benefícios econômicos futuros?","Sim."],
+["Bem corpóreo mantido para administração é investimento?","Não. Normalmente é imobilizado."],
+["Bens destinados à manutenção das atividades são classificados onde?","No Ativo Imobilizado."],
+["Peças de reposição sempre são despesa?","Não. Algumas podem ser imobilizado, dependendo da relevância e do uso esperado."],
+["Pequenas peças de manutenção normalmente são o quê?","Despesa de manutenção."],
+["Benfeitorias necessárias à operação podem ser ativadas?","Sim, se atenderem aos critérios de reconhecimento."],
+["Custo de mão de obra de construção do ativo pode entrar?","Sim, quando diretamente relacionado à construção ou aquisição do ativo."],
+["Custo de benefício a empregados diretamente ligado à construção pode entrar?","Sim."],
+["A banca pode misturar imobilizado com investimentos?","Sim. A chave é analisar a finalidade do bem."],
+["A banca pode misturar imobilizado com intangível?","Sim. A chave é verificar se o bem é corpóreo ou incorpóreo."],
+["A banca pode misturar imobilizado com estoque?","Sim. A chave é verificar se o bem é para uso ou venda."],
+["Bens usados para transporte de mercadorias podem ser imobilizado?","Sim, se usados pela empresa na atividade."],
+["Bens em fase pré-operacional relativos a projeto podem ser imobilizado em andamento?","Sim, conforme o contexto da questão."],
+["Qual palavra-chave ajuda a identificar imobilizado?","Uso."],
+["Qual palavra-chave afasta imobilizado?","Venda."],
+["Qual palavra-chave pode indicar investimento?","Aluguel a terceiros ou valorização de capital."],
+["O que fazer em questões de classificação?","Perguntar: o bem é corpóreo? Está sendo usado na atividade? A finalidade é manutenção da empresa?"],
+["O que fazer em questões de custo?","Separar o que deixa o ativo pronto para uso do que é despesa do período."],
+["Resumo matador do custo do imobilizado?","Preço + impostos não recuperáveis + custos diretamente atribuíveis + desmontagem VP − descontos e abatimentos."],
+["Resumo matador do que não entra no custo?","Treinamento, propaganda, transferência, abertura de instalação, custos administrativos e indiretos."],
+["Por que a manutenção periódica não é ativada?","Porque apenas mantém o funcionamento, não atende ao reconhecimento como novo componente do ativo."],
+["Quando a substituição de peça pode ser ativada?","Quando for relevante e trouxer benefícios econômicos futuros, atendendo aos critérios de reconhecimento."],
+["Qual é o cuidado com gabarito de prova?","Seguir exatamente o enunciado, a norma citada e o tratamento cobrado pela banca."],
+["Ativo imobilizado fica em qual grupo do balanço?","Ativo não circulante, subgrupo imobilizado."],
+["Imobilizado em andamento já está em uso?","Não. Ainda está em construção, instalação ou preparação."],
+["Quando o ativo deixa de ser em andamento?","Quando está disponível para uso na forma pretendida pela administração."],
+["O custo inclui gastos após estar pronto para uso?","Em regra, não. Depois de pronto, gastos comuns vão para resultado, salvo substituições capitalizáveis."],
+["Qual é a frase para memorizar?","Imobilizado é bem corpóreo de uso duradouro da empresa."],
+["Qual é a frase da FGV?","Nem tudo que foi gasto com o ativo entra no custo do ativo."],
+["Qual é o erro comum do aluno?","Somar treinamento, transferência e propaganda ao custo do imobilizado."],
+["Qual é a estratégia para acertar?","Classifique cada gasto antes de somar."],
+["Professor Moreira: regra final?","Entrou para deixar pronto para uso? Pode ser custo. Veio para vender, divulgar, treinar ou transferir? Cuidado: geralmente é despesa."]
+];
+
+let i=0;
+let verso=false;
+
+function render(){
+  const card=document.getElementById("card");
+  document.getElementById("contador").innerHTML = "Flashcard " + (i+1) + " de " + flashcards.length;
+  card.innerHTML = verso ? flashcards[i][1] : flashcards[i][0];
+  card.className = "flash" + (verso ? " verso" : "");
+  document.getElementById("barra").style.width = (((i+1)/flashcards.length)*100) + "%";
+}
+function virar(){verso=!verso;render();}
+function proximo(){i=(i+1)%flashcards.length;verso=false;render();window.scrollTo(0,0);}
+function anterior(){i=(i-1+flashcards.length)%flashcards.length;verso=false;render();window.scrollTo(0,0);}
+function reiniciar(){i=0;verso=false;render();window.scrollTo(0,0);}
+render();
+</script>
+</body>
+</html>
